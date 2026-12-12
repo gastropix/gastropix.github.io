@@ -7,14 +7,7 @@
 		}
 		
 		/* ========== BASISSTILE ========== */
-		@font-face {
-			font-family: 'Zapfino';
-			src: url('fonts/Zapfino.woff2') format('woff2'),
-				url('fonts/Zapfino.woff') format('woff'),
-				url('fonts/Zapfino.ttf') format('truetype');
-			font-weight: normal;
-			font-style: normal;
-		}
+		/* Zapfino entfernt (kommerzielle Linotype-Schrift ohne Weblizenz) */
 
 		:root {
 			--primary-color: #B8874F;
@@ -57,7 +50,7 @@
 		}
 
 		header h1 {
-			font-family: 'Zapfino', cursive;
+			font-family: 'Great Vibes', cursive;
 			font-size: 2.5em;
 			color: white;
 			margin-top: -50px;
