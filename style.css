@@ -7,14 +7,7 @@
 		}
 		
 		/* ========== BASISSTILE ========== */
-		@font-face {
-			font-family: 'Zapfino';
-			src: url('fonts/Zapfino.woff2') format('woff2'),
-				url('fonts/Zapfino.woff') format('woff'),
-				url('fonts/Zapfino.ttf') format('truetype');
-			font-weight: normal;
-			font-style: normal;
-		}
+		/* Zapfino entfernt (kommerzielle Linotype-Schrift ohne Weblizenz) */
 
 		:root {
 			--primary-color: #B8874F;
@@ -57,7 +50,7 @@
 		}
 
 		header h1 {
-			font-family: 'Zapfino', cursive;
+			font-family: 'Great Vibes', cursive;
 			font-size: 2.5em;
 			color: white;
 			margin-top: -50px;
@@ -1104,3 +1097,27 @@
 			  }
 		}
 /* ========== RESPONSIVE DESIGN END ========== */
+
+/* YouTube 2-Klick-Lösung: Platzhalter bis zur Einwilligung */
+.yt-consent {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  background: #0B2E30;
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+}
+.yt-consent .yt-play { font-size: 2.4em; color: #B8874F; }
+.yt-consent .yt-text { font-size: 1.1em; font-weight: 600; }
+.yt-consent .yt-note { font-size: 0.75em; opacity: 0.85; max-width: 32em; line-height: 1.4; }
+.yt-consent .yt-note a { color: #fff; text-decoration: underline; }
+.service-icon .video-container iframe { width: 100%; height: 100%; }
