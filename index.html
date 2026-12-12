@@ -11,8 +11,8 @@
     <meta property="og:image" content="https://gastropix.at/bilder/og-share.jpg">
     <meta property="og:url" content="https://gastropix.at">
     <title>Hotelfotografie für Tourismus und Kulinarik</title>
-    <!-- Google Fonts für das Design -->
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Schriften lokal gehostet (kein Google-Server) -->
+    <link rel="stylesheet" href="fonts/fonts.css">
     <link rel="stylesheet" href="style.css">
 
 	<!-- Structured Data (Schema.org / JSON-LD für Google) -->
@@ -162,14 +162,11 @@
     <div class="service-item">
       <div class="service-icon">
         <div class="video-container">
-          <iframe
-            src="https://www.youtube.com/embed/ZPsUzqXITGg?si=e0VXUXF1lUyr5uDW"
-            title="YouTube video player"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-          </iframe>
+          <button type="button" class="yt-consent" data-video="ZPsUzqXITGg" aria-label="YouTube-Video laden">
+            <span class="yt-play" aria-hidden="true">&#9654;</span>
+            <span class="yt-text">Video ansehen</span>
+            <span class="yt-note">Mit Klick wird das Video von YouTube (Google) geladen. Dabei werden Daten wie Ihre IP-Adresse an YouTube übertragen. Mehr in der <a href="datenschutz.html#youtube">Datenschutzerklärung</a>.</span>
+          </button>
         </div>
       </div>
       <h3>Video für Social Media</h3>
@@ -314,6 +311,7 @@
 		        <label for="cf-nachricht">Nachricht</label>
 		        <textarea id="cf-nachricht" name="Nachricht" rows="5" placeholder="Erzählen Sie uns kurz von Ihrem Hotel und Ihren Wünschen"></textarea>
 		    </div>
+		    <p class="form-privacy" style="font-size:0.85em;opacity:0.8;margin:0 0 12px;">Ihre Angaben verwenden wir nur zur Bearbeitung Ihrer Anfrage. Details in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
 		    <button type="submit" class="cta-button">Anfrage absenden</button>
 		</form>
     </section>
@@ -812,6 +810,23 @@
     });
   });
 
+	</script>
+
+	<script>
+	  // YouTube erst nach Klick laden (2-Klick-Lösung, kein Datentransfer vorher)
+	  document.querySelectorAll('.yt-consent').forEach(function (btn) {
+	    btn.addEventListener('click', function (e) {
+	      if (e.target.closest('a')) return;
+	      var f = document.createElement('iframe');
+	      f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.video + '?autoplay=1';
+	      f.title = 'YouTube-Video';
+	      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+	      f.referrerPolicy = 'strict-origin-when-cross-origin';
+	      f.allowFullscreen = true;
+	      f.style.border = '0';
+	      btn.replaceWith(f);
+	    });
+	  });
 	</script>
 </body>
 </html>
